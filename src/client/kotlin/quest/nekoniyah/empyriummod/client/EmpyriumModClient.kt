@@ -10,7 +10,7 @@ import quest.nekoniyah.empyriummod.client.keymappings.EmpyriumKeyMappings
 import quest.nekoniyah.empyriummod.client.overlays.EmpyriumOverlay
 import quest.nekoniyah.empyriummod.client.screens.*
 import quest.nekoniyah.empyriummod.client.util.ui.CurrencyHud
-import quest.nekoniyah.empyriummod.economy.currencies.CurrencyRegistry
+import quest.nekoniyah.empyriummod.economy.currency.CurrencyRegistry
 import quest.nekoniyah.empyriummod.economy.shop.PlayerShopItem
 import quest.nekoniyah.empyriummod.network.packets.*
 

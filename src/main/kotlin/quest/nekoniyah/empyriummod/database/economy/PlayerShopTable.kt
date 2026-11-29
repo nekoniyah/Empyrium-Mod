@@ -11,8 +11,8 @@ import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import quest.nekoniyah.empyriummod.database.EmpyriumDatabase.db
 import quest.nekoniyah.empyriummod.database.PlayerCacheTable
+import quest.nekoniyah.empyriummod.economy.currency.Currency
 import quest.nekoniyah.empyriummod.economy.shop.PlayerShopItem
-import quest.nekoniyah.empyriummod.economy.currencies.Currency
 
 object PlayerShopTable : IntIdTable() {
     val itemData = text("item_data")

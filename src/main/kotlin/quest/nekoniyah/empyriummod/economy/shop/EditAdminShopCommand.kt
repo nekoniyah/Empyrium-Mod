@@ -15,11 +15,11 @@ import quest.nekoniyah.empyriummod.commands.SubcommandHolder
 import quest.nekoniyah.empyriummod.database.economy.AdminShopCategoryTable
 import quest.nekoniyah.empyriummod.database.economy.AdminShopTable
 import quest.nekoniyah.empyriummod.economy.AdminShopServer
-import quest.nekoniyah.empyriummod.economy.currencies.CurrencyRegistry
+import quest.nekoniyah.empyriummod.economy.currency.CurrencyRegistry
 
 class EditAdminShopCommand : SubcommandHolder("adminshop", true) {
     override fun execute(ctx: CommandContext<CommandSourceStack>): Int {
-       return openGUI(ctx)
+        return openGUI(ctx)
     }
 
     val categoryCommand: LiteralArgumentBuilder<CommandSourceStack> = Commands.literal("category").then(

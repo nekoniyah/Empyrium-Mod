@@ -21,8 +21,8 @@ import quest.nekoniyah.empyriummod.database.economy.CurrencyBalanceTable
 import quest.nekoniyah.empyriummod.difficulty.DifficultyAttachments
 import quest.nekoniyah.empyriummod.difficulty.EmpyriumDifficulty
 import quest.nekoniyah.empyriummod.economy.AdminShopServer
-import quest.nekoniyah.empyriummod.economy.CurrencyCommand
-import quest.nekoniyah.empyriummod.economy.currencies.CurrencyRegistry
+import quest.nekoniyah.empyriummod.economy.BalanceCommand
+import quest.nekoniyah.empyriummod.economy.currency.CurrencyRegistry
 import quest.nekoniyah.empyriummod.economy.shop.AdminShopCommand
 import quest.nekoniyah.empyriummod.economy.shop.EditAdminShopCommand
 import quest.nekoniyah.empyriummod.economy.shop.PlayerShopEvents
@@ -101,7 +101,7 @@ object EmpyriumMod : ModInitializer {
                     listOf(
                         factions,
                         difficulty,
-                        CurrencyCommand(),
+                        BalanceCommand(),
                         EditAdminShopCommand()
                     )
                 ).command()

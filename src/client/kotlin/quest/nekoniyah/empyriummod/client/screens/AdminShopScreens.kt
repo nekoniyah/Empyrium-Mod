@@ -18,7 +18,7 @@ import quest.nekoniyah.empyriummod.client.util.ui.ShopItemForm
 import quest.nekoniyah.empyriummod.client.util.ui.ShopLayout
 import quest.nekoniyah.empyriummod.client.util.ui.ShopTheme
 import quest.nekoniyah.empyriummod.economy.*
-import quest.nekoniyah.empyriummod.economy.currencies.CurrencyRegistry
+import quest.nekoniyah.empyriummod.economy.currency.CurrencyRegistry
 import quest.nekoniyah.empyriummod.network.packets.AdminShopRequestPacket
 import net.minecraft.network.chat.Component as Text
 
@@ -519,6 +519,7 @@ class AdminShopScreen : AdminShopBaseScreen("Server Shop") {
             quantity = it
             liveUpdate()
         }
+
         fun step(change: Int) {
             box.text(((quantity.toIntOrNull() ?: 1) + change).coerceIn(1, 64).toString())
         }
@@ -730,6 +731,7 @@ class AdminShopEditorScreen : AdminShopBaseScreen("Shop Editor") {
             Mode.BROWSE -> content.child(
                 wrapped("Select an item to edit it, or press + to add one.", width - 8, ShopTheme.MUTED)
             )
+
             Mode.ITEM -> buildItemForm(content, actions, width)
             Mode.CATEGORY -> buildCategoryForm(content, actions, width)
         }

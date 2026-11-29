@@ -15,7 +15,7 @@ import quest.nekoniyah.empyriummod.EmpyriumMod.NET_CHANNEL
 import quest.nekoniyah.empyriummod.database.EmpyriumDatabase
 import quest.nekoniyah.empyriummod.database.economy.AdminShopCategoryTable
 import quest.nekoniyah.empyriummod.database.economy.AdminShopTable
-import quest.nekoniyah.empyriummod.economy.currencies.CurrencyRegistry
+import quest.nekoniyah.empyriummod.economy.currency.CurrencyRegistry
 import quest.nekoniyah.empyriummod.network.packets.AdminShopRequestPacket
 import quest.nekoniyah.empyriummod.network.packets.OpenScreenPacket
 
