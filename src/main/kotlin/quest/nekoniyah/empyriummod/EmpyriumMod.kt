@@ -22,6 +22,7 @@ import quest.nekoniyah.empyriummod.difficulty.DifficultyAttachments
 import quest.nekoniyah.empyriummod.difficulty.EmpyriumDifficulty
 import quest.nekoniyah.empyriummod.economy.AdminShopServer
 import quest.nekoniyah.empyriummod.economy.BalanceCommand
+import quest.nekoniyah.empyriummod.economy.PayCommand
 import quest.nekoniyah.empyriummod.economy.currency.CurrencyRegistry
 import quest.nekoniyah.empyriummod.economy.shop.AdminShopCommand
 import quest.nekoniyah.empyriummod.economy.shop.EditAdminShopCommand
@@ -109,6 +110,7 @@ object EmpyriumMod : ModInitializer {
             dispatcher.register(ShopCommand().command())
             dispatcher.register(PlayerFactionCommand().command())
             dispatcher.register(AdminShopCommand().command())
+            dispatcher.register(PayCommand().command())
         }
 
         ServerPlayerEvents.JOIN.register { player ->
