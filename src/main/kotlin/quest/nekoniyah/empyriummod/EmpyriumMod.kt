@@ -1,6 +1,7 @@
 package quest.nekoniyah.empyriummod
 
 import io.wispforest.owo.network.OwoNetChannel
+import io.wispforest.owo.registration.reflect.FieldRegistrationHandler
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents
@@ -28,11 +29,13 @@ import quest.nekoniyah.empyriummod.economy.shop.AdminShopCommand
 import quest.nekoniyah.empyriummod.economy.shop.EditAdminShopCommand
 import quest.nekoniyah.empyriummod.economy.shop.PlayerShopEvents
 import quest.nekoniyah.empyriummod.economy.shop.ShopCommand
+import quest.nekoniyah.empyriummod.entities.ModEntityTypes
 import quest.nekoniyah.empyriummod.factions.utils.EmpyriumFactions
 import quest.nekoniyah.empyriummod.factions.utils.FactionAttachments
 import quest.nekoniyah.empyriummod.factions.utils.PlayerFactionCommand
 import quest.nekoniyah.empyriummod.items.ModItems
 import quest.nekoniyah.empyriummod.network.packets.RecipeCodexResponsePacket
+
 
 object EmpyriumMod : ModInitializer {
     const val MOD_ID: String = "empyrium-mod"
@@ -91,6 +94,7 @@ object EmpyriumMod : ModInitializer {
             EmpyriumDatabase.close()
         }
 
+        FieldRegistrationHandler.register(ModItems::class.java, MOD_ID, false)
         ModItems.initialize()
         difficulty.register()
 
@@ -138,6 +142,9 @@ object EmpyriumMod : ModInitializer {
         }
 
         PlayerShopEvents.register()
+
+
+        ModEntityTypes.initialize()
 
         LOGGER.info("Hello Fabric world!")
     }
