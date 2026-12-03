@@ -1,17 +1,11 @@
 package quest.nekoniyah.empyriummod.items.claim
 
-import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.InteractionResultHolder
-import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.player.Player
-import net.minecraft.world.item.Item
-import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.context.UseOnContext
-import net.minecraft.world.level.Level
 import quest.nekoniyah.empyriummod.EmpyriumMod
+import quest.nekoniyah.empyriummod.items.EmpyriumItem
 
-class ClaimSelectorItem(properties: Item.Properties) : Item(properties) {
+class ClaimSelectorItem(properties: Properties) : EmpyriumItem(properties, "claim_selector") {
 
     override fun useOn(context: UseOnContext): InteractionResult {
 

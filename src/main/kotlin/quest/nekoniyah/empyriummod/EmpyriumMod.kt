@@ -1,7 +1,6 @@
 package quest.nekoniyah.empyriummod
 
 import io.wispforest.owo.network.OwoNetChannel
-import io.wispforest.owo.registration.reflect.FieldRegistrationHandler
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents
@@ -51,7 +50,6 @@ object EmpyriumMod : ModInitializer {
 
     override fun onInitialize() {
 
-        FieldRegistrationHandler.register(ModItems::class.java, MOD_ID, false)
         ModItems.initializeTabs()
 
         factions.register()
