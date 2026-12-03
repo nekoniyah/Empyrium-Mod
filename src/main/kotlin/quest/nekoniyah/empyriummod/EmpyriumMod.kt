@@ -29,7 +29,6 @@ import quest.nekoniyah.empyriummod.economy.shop.AdminShopCommand
 import quest.nekoniyah.empyriummod.economy.shop.EditAdminShopCommand
 import quest.nekoniyah.empyriummod.economy.shop.PlayerShopEvents
 import quest.nekoniyah.empyriummod.economy.shop.ShopCommand
-import quest.nekoniyah.empyriummod.entities.ModEntityTypes
 import quest.nekoniyah.empyriummod.factions.utils.EmpyriumFactions
 import quest.nekoniyah.empyriummod.factions.utils.FactionAttachments
 import quest.nekoniyah.empyriummod.factions.utils.PlayerFactionCommand
@@ -51,6 +50,10 @@ object EmpyriumMod : ModInitializer {
     val NET_CHANNEL = OwoNetChannel.create(id("main"))
 
     override fun onInitialize() {
+
+        FieldRegistrationHandler.register(ModItems::class.java, MOD_ID, false)
+        ModItems.initializeTabs()
+
         factions.register()
 
         RecipeCodexConfig.init()
@@ -94,8 +97,7 @@ object EmpyriumMod : ModInitializer {
             EmpyriumDatabase.close()
         }
 
-        FieldRegistrationHandler.register(ModItems::class.java, MOD_ID, false)
-        ModItems.initialize()
+
         difficulty.register()
 
         AdminShopServer.register()
@@ -104,10 +106,7 @@ object EmpyriumMod : ModInitializer {
             dispatcher.register(
                 EmpyriumCommand(
                     listOf(
-                        factions,
-                        difficulty,
-                        BalanceCommand(),
-                        EditAdminShopCommand()
+                        factions, difficulty, BalanceCommand(), EditAdminShopCommand()
                     )
                 ).command()
             )
@@ -142,9 +141,6 @@ object EmpyriumMod : ModInitializer {
         }
 
         PlayerShopEvents.register()
-
-
-        ModEntityTypes.initialize()
 
         LOGGER.info("Hello Fabric world!")
     }

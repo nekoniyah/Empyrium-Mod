@@ -8,30 +8,35 @@ import net.minecraft.world.item.CreativeModeTabs
 import net.minecraft.world.item.Item
 import quest.nekoniyah.empyriummod.items.claim.ClaimSelectorItem
 
-object ModItems : ItemRegistryContainer {
+class ModItems : ItemRegistryContainer {
 
-    val itemTab: HashMap<ResourceKey<CreativeModeTab>, List<Item>> = hashMapOf()
+    companion object {
+        val CLAIM_SELECTOR = ClaimSelectorItem(Item.Properties().stacksTo(1))
 
-    fun addToTab(item: Item, tab: ResourceKey<CreativeModeTab>) {
-        if (itemTab[tab] == null) {
-            itemTab[tab] = listOf(item)
-        } else itemTab[tab] = itemTab[tab]!!.plus(item)
-    }
+        val itemTab: HashMap<ResourceKey<CreativeModeTab>, List<Item>> = hashMapOf()
 
-    val CLAIM_SELECTOR = ClaimSelectorItem(Item.Properties().stacksTo(1))
+        fun addToTab(item: Item, tab: ResourceKey<CreativeModeTab>) {
+            if (itemTab[tab] == null) {
+                itemTab[tab] = listOf(item)
+            } else itemTab[tab] = itemTab[tab]!!.plus(item)
+        }
 
-    fun listenItemGroupEvents() {
-        for ((tab, items) in itemTab) {
-            ItemGroupEvents.modifyEntriesEvent(tab).register { e ->
-                for (item in items) {
-                    e.accept(item)
+
+        fun listenItemGroupEvents() {
+            for ((tab, items) in itemTab) {
+                ItemGroupEvents.modifyEntriesEvent(tab).register { e ->
+                    for (item in items) {
+                        e.accept(item)
+                    }
                 }
             }
         }
+
+        fun initializeTabs() {
+            addToTab(CLAIM_SELECTOR, CreativeModeTabs.OP_BLOCKS)
+            listenItemGroupEvents()
+        }
     }
 
-    fun initialize() {
-        addToTab(CLAIM_SELECTOR, CreativeModeTabs.OP_BLOCKS)
-        listenItemGroupEvents()
-    }
+
 }

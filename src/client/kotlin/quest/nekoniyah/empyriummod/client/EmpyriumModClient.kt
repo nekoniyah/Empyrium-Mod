@@ -61,8 +61,7 @@ object EmpyriumModClient : ClientModInitializer {
         EmpyriumMod.NET_CHANNEL.registerClientbound(PlayerShopMessagePacket::class.java) { packet, _ ->
             (Minecraft.getInstance().screen as? PlayerShopScreen)?.onShopResult(
                 ShopResult(
-                    packet.success,
-                    packet.message
+                    packet.success, packet.message
                 )
             )
         }
