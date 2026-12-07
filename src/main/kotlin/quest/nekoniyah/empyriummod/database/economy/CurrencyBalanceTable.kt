@@ -30,12 +30,14 @@ object CurrencyBalanceTable : IntIdTable() {
         }
     }
 
-    fun updatePlayerBalance(vuuid: String, newBalance: Int) {
-        transaction(db) {
-            CurrencyBalanceTable.upsert(body = {
-                it[uuid] = vuuid
+    fun updatePlayerBalance(uuid: String, newBalance: Int): Boolean {
+        return transaction(db) {
+            val res = CurrencyBalanceTable.upsert(body = {
+                it[this.uuid] = uuid
                 it[balance] = newBalance
-            }, where = { uuid eq vuuid })
+            }, where = { CurrencyBalanceTable.uuid eq uuid })
+
+            return@transaction res.insertedCount > 0 || res.resultedValues?.isNotEmpty() == true
         }
     }
 }

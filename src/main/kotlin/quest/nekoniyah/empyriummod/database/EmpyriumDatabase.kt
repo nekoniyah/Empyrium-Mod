@@ -10,10 +10,7 @@ import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import quest.nekoniyah.empyriummod.database.claim.CapitalTable
 import quest.nekoniyah.empyriummod.database.claim.ClaimPointTable
 import quest.nekoniyah.empyriummod.database.claim.PlotTable
-import quest.nekoniyah.empyriummod.database.economy.AdminShopCategoryTable
-import quest.nekoniyah.empyriummod.database.economy.AdminShopTable
-import quest.nekoniyah.empyriummod.database.economy.CurrencyBalanceTable
-import quest.nekoniyah.empyriummod.database.economy.PlayerShopTable
+import quest.nekoniyah.empyriummod.database.economy.*
 import java.nio.file.Files
 import java.nio.file.Path
 import java.sql.Connection
@@ -36,7 +33,7 @@ object EmpyriumDatabase {
         transaction(db) {
             SchemaUtils.create(
                 PlayerShopTable, PlayerCacheTable, PlayerCraftsTable, CurrencyBalanceTable, CapitalTable,
-                ClaimPointTable, PlotTable, AdminShopCategoryTable, AdminShopTable
+                ClaimPointTable, PlotTable, AdminShopCategoryTable, AdminShopTable, DailyRewardTable
             )
         }
     }
