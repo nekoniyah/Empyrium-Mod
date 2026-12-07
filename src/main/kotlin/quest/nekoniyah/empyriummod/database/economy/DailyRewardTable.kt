@@ -61,6 +61,10 @@ object DailyRewardTable : IntIdTable() {
                 return@transaction existing
             }
 
+            val rewarded = CurrencyBalanceTable.updatePlayerBalance(
+                uuid, CurrencyBalanceTable.getBalance(uuid) + howMuch
+            )
+
             if (existing != null) {
                 val ok = transaction(db) {
                     val res = DailyRewardTable.deleteWhere {
@@ -70,16 +74,11 @@ object DailyRewardTable : IntIdTable() {
                     return@transaction res > 0
                 }
 
-                if (ok) {
-                    val res = CurrencyBalanceTable.updatePlayerBalance(
-                        uuid, CurrencyBalanceTable.getBalance(uuid) + howMuch
-                    )
-                    return res && ins()
-                } else return false
+                return if (ok) {
+                    rewarded && ins()
+                } else rewarded
 
             } else return ins()
-
-
         } else return false
     }
 }
