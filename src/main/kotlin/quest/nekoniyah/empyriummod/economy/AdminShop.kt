@@ -11,11 +11,11 @@ import org.jetbrains.exposed.v1.jdbc.deleteWhere
 import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.jetbrains.exposed.v1.jdbc.update
+import quest.nekoniyah.empyriummod.EmpyriumMod
 import quest.nekoniyah.empyriummod.EmpyriumMod.NET_CHANNEL
 import quest.nekoniyah.empyriummod.database.EmpyriumDatabase
 import quest.nekoniyah.empyriummod.database.economy.AdminShopCategoryTable
 import quest.nekoniyah.empyriummod.database.economy.AdminShopTable
-import quest.nekoniyah.empyriummod.economy.currency.CurrencyRegistry
 import quest.nekoniyah.empyriummod.network.packets.AdminShopRequestPacket
 import quest.nekoniyah.empyriummod.network.packets.OpenScreenPacket
 
@@ -199,7 +199,7 @@ object AdminShopServer {
     }
 
     private fun saveItem(player: ServerPlayer, packet: AdminShopSaveItemPacket): AdminShopResultPacket {
-        if (CurrencyRegistry.none { it.identifier == packet.currency }) return fail("Unknown currency.")
+        if (EmpyriumMod.currencies.none { it.identifier == packet.currency }) return fail("Unknown currency.")
 
         fun validPrice(price: Int) = price == -1 || price > 0
         if (!validPrice(packet.buyPrice) || !validPrice(packet.sellPrice)) return fail("Prices must be above 0.")

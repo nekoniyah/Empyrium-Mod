@@ -18,7 +18,6 @@ import quest.nekoniyah.empyriummod.client.util.ui.ShopItemForm
 import quest.nekoniyah.empyriummod.client.util.ui.ShopLayout
 import quest.nekoniyah.empyriummod.client.util.ui.ShopTheme
 import quest.nekoniyah.empyriummod.economy.*
-import quest.nekoniyah.empyriummod.economy.currency.CurrencyRegistry
 import quest.nekoniyah.empyriummod.network.packets.AdminShopRequestPacket
 import net.minecraft.network.chat.Component as Text
 
@@ -343,7 +342,7 @@ abstract class AdminShopBaseScreen(private val heading: String) : EmpyriumScreen
     }
 
     private fun renderBalance() {
-        val text = CurrencyRegistry.joinToString("   ") { "${balanceOf(it.identifier)} ${it.name}" }
+        val text = EmpyriumMod.currencies.joinToString("   ") { "${balanceOf(it.identifier)} ${it.name}" }
         balanceLabel?.let { updateText(it, text) }
     }
 
@@ -430,12 +429,12 @@ abstract class AdminShopBaseScreen(private val heading: String) : EmpyriumScreen
     }
 
     protected fun balanceOf(identifier: String): Int {
-        val currency = CurrencyRegistry.find { it.identifier == identifier } ?: return 0
+        val currency = EmpyriumMod.currencies.find { it.identifier == identifier } ?: return 0
         return Minecraft.getInstance().player?.getAttached(currency.ATTACHMENT) ?: 0
     }
 
     protected fun currencyName(identifier: String): String =
-        CurrencyRegistry.find { it.identifier == identifier }?.name ?: identifier
+        EmpyriumMod.currencies.find { it.identifier == identifier }?.name ?: identifier
 
     private fun infoLines(entry: AdminShopItemEntry): List<Text> {
         val lines = mutableListOf<Text>()
@@ -694,7 +693,7 @@ class AdminShopEditorScreen : AdminShopBaseScreen("Shop Editor") {
         // The middle pane only changes when entering or leaving an inventory picker
         val switchPane = entry == null || mode == Mode.CATEGORY || (mode == Mode.ITEM && form.isNew)
         form = if (entry == null) {
-            ShopItemForm(currency = CurrencyRegistry.firstOrNull()?.identifier.orEmpty())
+            ShopItemForm(currency = EmpyriumMod.currencies.firstOrNull()?.identifier.orEmpty())
         } else {
             val stack = decode(entry)
             ShopItemForm(
@@ -768,7 +767,7 @@ class AdminShopEditorScreen : AdminShopBaseScreen("Shop Editor") {
 
         content.child(wrapped("Currency", textWidth, ShopTheme.MUTED))
         content.child(Helpers.flatButton(currencyName(form.currency), textWidth, enabled = !busy) { button ->
-            val ids = CurrencyRegistry.map { it.identifier }
+            val ids = EmpyriumMod.currencies.map { it.identifier }
             if (ids.isNotEmpty()) form.currency = ids[(ids.indexOf(form.currency) + 1) % ids.size]
             button.message = Text.literal(currencyName(form.currency))
         })

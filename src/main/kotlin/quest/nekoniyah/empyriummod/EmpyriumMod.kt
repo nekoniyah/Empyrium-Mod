@@ -24,7 +24,8 @@ import quest.nekoniyah.empyriummod.economy.AdminShopServer
 import quest.nekoniyah.empyriummod.economy.BalanceCommand
 import quest.nekoniyah.empyriummod.economy.DailyCommand
 import quest.nekoniyah.empyriummod.economy.PayCommand
-import quest.nekoniyah.empyriummod.economy.currency.CurrencyRegistry
+import quest.nekoniyah.empyriummod.economy.currency.Currency
+import quest.nekoniyah.empyriummod.economy.currency.EstherCurrency
 import quest.nekoniyah.empyriummod.economy.shop.AdminShopCommand
 import quest.nekoniyah.empyriummod.economy.shop.EditAdminShopCommand
 import quest.nekoniyah.empyriummod.economy.shop.PlayerShopEvents
@@ -33,6 +34,8 @@ import quest.nekoniyah.empyriummod.factions.utils.EmpyriumFactions
 import quest.nekoniyah.empyriummod.factions.utils.FactionAttachments
 import quest.nekoniyah.empyriummod.factions.utils.PlayerFactionCommand
 import quest.nekoniyah.empyriummod.items.ModItems
+import quest.nekoniyah.empyriummod.network.packets.OpenScreenPacket
+import quest.nekoniyah.empyriummod.network.packets.PlayerShopResponsePacket
 import quest.nekoniyah.empyriummod.network.packets.RecipeCodexResponsePacket
 
 
@@ -44,12 +47,20 @@ object EmpyriumMod : ModInitializer {
 
     val difficulty = EmpyriumDifficulty(DifficultyAttachments())
     val factions = EmpyriumFactions(FactionAttachments())
+    lateinit var currencies: List<Currency>
 
     var server: MinecraftServer? = null
 
-    val NET_CHANNEL = OwoNetChannel.create(id("main"))
+    lateinit var NET_CHANNEL: OwoNetChannel
 
     override fun onInitialize() {
+        NET_CHANNEL = OwoNetChannel.create(id("main"))
+
+        NET_CHANNEL.registerClientboundDeferred(OpenScreenPacket::class.java)
+        NET_CHANNEL.registerClientboundDeferred(PlayerShopResponsePacket::class.java)
+        NET_CHANNEL.registerClientboundDeferred(RecipeCodexResponsePacket::class.java)
+
+        currencies = listOf(EstherCurrency())
 
         ModItems.initializeTabs()
 
@@ -78,6 +89,7 @@ object EmpyriumMod : ModInitializer {
                         Rarity.UNCOMMON -> 110
                         Rarity.RARE -> 115
                         Rarity.EPIC -> 120
+                        else -> 110
                     }
 
                     val cap = when (rarity) {
@@ -85,13 +97,14 @@ object EmpyriumMod : ModInitializer {
                         Rarity.UNCOMMON -> 40
                         Rarity.RARE -> 25
                         Rarity.EPIC -> 15
+                        else -> 40
                     }
 
                     RecipeCodexConfig.addOne(RecipeCodexEntry(key.toString(), max, cap))
                 }
         }
 
-        ServerLifecycleEvents.SERVER_STOPPED.register {
+        ServerLifecycleEvents.SERVER_STOPPING.register {
             server = null
             EmpyriumDatabase.close()
         }
@@ -117,7 +130,7 @@ object EmpyriumMod : ModInitializer {
         }
 
         ServerPlayerEvents.JOIN.register { player ->
-            player.setAttached(CurrencyRegistry[0].ATTACHMENT, CurrencyBalanceTable.getBalance(player.stringUUID))
+            player.setAttached(currencies.first().ATTACHMENT, CurrencyBalanceTable.getBalance(player.stringUUID))
             val factionName = player.getAttached(factions.attachments.FACTION) ?: return@register
             val faction = factions.getFaction(factionName) ?: return@register
 
@@ -131,12 +144,12 @@ object EmpyriumMod : ModInitializer {
         }
 
         ServerPlayerEvents.COPY_FROM.register { _, player, _ ->
-            player.setAttached(CurrencyRegistry[0].ATTACHMENT, CurrencyBalanceTable.getBalance(player.stringUUID))
+            player.setAttached(currencies.first().ATTACHMENT, CurrencyBalanceTable.getBalance(player.stringUUID))
         }
 
         ServerTickEvents.END_SERVER_TICK.register { server ->
             for (player in server.playerList.players) {
-                player.setAttached(CurrencyRegistry[0].ATTACHMENT, CurrencyBalanceTable.getBalance(player.stringUUID))
+                player.setAttached(currencies.first().ATTACHMENT, CurrencyBalanceTable.getBalance(player.stringUUID))
             }
         }
 

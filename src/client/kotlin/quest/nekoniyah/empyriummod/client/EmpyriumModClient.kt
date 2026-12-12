@@ -5,12 +5,12 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.minecraft.client.Minecraft
 import net.minecraft.resources.ResourceLocation
 import quest.nekoniyah.empyriummod.EmpyriumMod
+import quest.nekoniyah.empyriummod.EmpyriumMod.NET_CHANNEL
 import quest.nekoniyah.empyriummod.client.events.KeybindEvents
 import quest.nekoniyah.empyriummod.client.keymappings.EmpyriumKeyMappings
 import quest.nekoniyah.empyriummod.client.overlays.EmpyriumOverlay
 import quest.nekoniyah.empyriummod.client.screens.*
 import quest.nekoniyah.empyriummod.client.util.ui.CurrencyHud
-import quest.nekoniyah.empyriummod.economy.currency.CurrencyRegistry
 import quest.nekoniyah.empyriummod.economy.shop.PlayerShopItem
 import quest.nekoniyah.empyriummod.network.packets.*
 
@@ -38,14 +38,13 @@ object EmpyriumModClient : ClientModInitializer {
 
         AdminShopClient.register()
 
-        EmpyriumMod.NET_CHANNEL.registerClientbound(OpenScreenPacket::class.java) { packet, access ->
+        NET_CHANNEL.registerClientbound(OpenScreenPacket::class.java) { packet, access ->
             val screen = getScreen(packet.screenName) ?: return@registerClientbound
             Minecraft.getInstance().setScreen(screen)
         }
 
         KeybindEvents.register()
-
-        CurrencyRegistry.forEach { c ->
+        EmpyriumMod.currencies.forEach { c ->
             EmpyriumOverlay.addCurrencyData(
                 CurrencyHud(
                     c.identifier, id("textures/item/${c.identifier}.png"), 0
@@ -53,12 +52,12 @@ object EmpyriumModClient : ClientModInitializer {
             )
         }
 
-        EmpyriumMod.NET_CHANNEL.registerClientbound(PlayerShopResponsePacket::class.java) { packet, _ ->
+        NET_CHANNEL.registerClientbound(PlayerShopResponsePacket::class.java) { packet, _ ->
             cachedPlayerShopItems = packet.items
             (Minecraft.getInstance().screen as? PlayerShopScreen)?.refresh()
         }
 
-        EmpyriumMod.NET_CHANNEL.registerClientbound(PlayerShopMessagePacket::class.java) { packet, _ ->
+        NET_CHANNEL.registerClientbound(PlayerShopMessagePacket::class.java) { packet, _ ->
             (Minecraft.getInstance().screen as? PlayerShopScreen)?.onShopResult(
                 ShopResult(
                     packet.success, packet.message
@@ -66,7 +65,7 @@ object EmpyriumModClient : ClientModInitializer {
             )
         }
 
-        EmpyriumMod.NET_CHANNEL.registerClientbound(RecipeCodexResponsePacket::class.java) { packet, _ ->
+        NET_CHANNEL.registerClientbound(RecipeCodexResponsePacket::class.java) { packet, _ ->
             codex = packet.items
             (Minecraft.getInstance().screen as? RecipeCodexScreen)?.refresh()
         }
@@ -74,7 +73,7 @@ object EmpyriumModClient : ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register { minecraft ->
             val player = minecraft.player ?: return@register
 
-            CurrencyRegistry.forEach { c ->
+            EmpyriumMod.currencies.forEach { c ->
                 val currencyVal = player.getAttached(c.ATTACHMENT) ?: 0
 
                 EmpyriumOverlay.updateCurrencyData(

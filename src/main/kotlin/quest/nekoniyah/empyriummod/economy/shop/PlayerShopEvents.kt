@@ -4,12 +4,12 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents
 import net.minecraft.network.chat.Component
 import net.minecraft.server.MinecraftServer
 import net.minecraft.world.entity.player.Player
+import quest.nekoniyah.empyriummod.EmpyriumMod
 import quest.nekoniyah.empyriummod.EmpyriumMod.NET_CHANNEL
 import quest.nekoniyah.empyriummod.database.EmpyriumDatabase
 import quest.nekoniyah.empyriummod.database.PlayerCacheTable
 import quest.nekoniyah.empyriummod.database.economy.CurrencyBalanceTable
 import quest.nekoniyah.empyriummod.database.economy.PlayerShopTable
-import quest.nekoniyah.empyriummod.economy.currency.CurrencyRegistry
 import quest.nekoniyah.empyriummod.network.packets.*
 import java.util.*
 
@@ -20,7 +20,6 @@ object PlayerShopEvents {
             sendPlayerShopUpdate(player)
         }
 
-        NET_CHANNEL.registerClientboundDeferred(OpenScreenPacket::class.java)
         NET_CHANNEL.registerClientboundDeferred(PlayerShopMessagePacket::class.java)
 
         NET_CHANNEL.registerServerbound(PlayerShopRequestPacket::class.java) { packet, source ->
@@ -48,7 +47,7 @@ object PlayerShopEvents {
             val player = source.player
             val itemstack = source.player.inventory.getItem(packet.slot)
 
-            val curr = CurrencyRegistry.find { it.identifier == packet.currency }
+            val curr = EmpyriumMod.currencies.find { it.identifier == packet.currency }
             if (itemstack.count != packet.count) return@registerServerbound // I think they tried to spoof the packet :c
             if (curr == null) return@registerServerbound // Same here
 
@@ -84,7 +83,7 @@ object PlayerShopEvents {
             val itemstack = EmpyriumDatabase.decodeStringToItemStack(itemListing.item) ?: error("")
 
             val seller = player.server.playerList.getPlayer(UUID.fromString(sellerUuid))
-            seller?.sendSystemMessage(Component.literal("You sold ${itemListing.count}x $itemstack for ${itemListing.count} ${CurrencyRegistry.find { it.identifier == itemListing.currency }!!.name}"))
+            seller?.sendSystemMessage(Component.literal("You sold ${itemListing.count}x $itemstack for ${itemListing.count} ${EmpyriumMod.currencies.find { it.identifier == itemListing.currency }!!.name}"))
 
             PlayerShopTable.removeItem(itemId)
             player.inventory.add(itemstack)

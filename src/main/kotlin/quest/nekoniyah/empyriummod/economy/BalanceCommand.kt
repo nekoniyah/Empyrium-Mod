@@ -7,10 +7,10 @@ import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
 import net.minecraft.commands.arguments.EntityArgument
 import net.minecraft.world.entity.player.Player
+import quest.nekoniyah.empyriummod.EmpyriumMod
 import quest.nekoniyah.empyriummod.commands.SubcommandHolder
 import quest.nekoniyah.empyriummod.database.economy.CurrencyBalanceTable
 import quest.nekoniyah.empyriummod.economy.currency.Currency
-import quest.nekoniyah.empyriummod.economy.currency.CurrencyRegistry
 
 class BalanceCommand : SubcommandHolder("eco", true) {
 //    val giveMoneyCommandDefinition = Commands.literal("give") .then(
@@ -84,7 +84,7 @@ class BalanceCommand : SubcommandHolder("eco", true) {
 
         // giveMoney(player, CurrencyRegistry.find { it.identifier == currencyIdentifier }!!, amount)
 
-        giveMoney(player, CurrencyRegistry.first(), amount)
+        giveMoney(player, EmpyriumMod.currencies.first(), amount)
 
         return 1;
     }
@@ -98,7 +98,7 @@ class BalanceCommand : SubcommandHolder("eco", true) {
 
         // giveMoney(player, CurrencyRegistry.find { it.identifier == currencyIdentifier }!!, amount)
 
-        giveMoney(player, CurrencyRegistry.first(), amount)
+        giveMoney(player, EmpyriumMod.currencies.first(), amount)
 
         return 1;
     }
@@ -111,7 +111,7 @@ class BalanceCommand : SubcommandHolder("eco", true) {
 
         // removeMoney(player, CurrencyRegistry.find { it.identifier == currencyIdentifier }!!, amount)
 
-        removeMoney(player, CurrencyRegistry.first(), amount)
+        removeMoney(player, EmpyriumMod.currencies.first(), amount)
 
         return 1;
     }
@@ -124,7 +124,7 @@ class BalanceCommand : SubcommandHolder("eco", true) {
 
         // removeMoney(player, CurrencyRegistry.find { it.identifier == currencyIdentifier }!!, amount)
 
-        removeMoney(player, CurrencyRegistry.first(), amount)
+        removeMoney(player, EmpyriumMod.currencies.first(), amount)
 
         return 1;
     }
@@ -137,7 +137,7 @@ class BalanceCommand : SubcommandHolder("eco", true) {
 
         // setMoney(player, CurrencyRegistry.find { it.identifier == currencyIdentifier }!!, amount)
 
-        setMoney(player, CurrencyRegistry.first(), amount)
+        setMoney(player, EmpyriumMod.currencies.first(), amount)
 
         return 1;
     }
@@ -150,7 +150,7 @@ class BalanceCommand : SubcommandHolder("eco", true) {
 
         //  setMoney(player, CurrencyRegistry.find { it.identifier == currencyIdentifier }!!, amount)
 
-        setMoney(player, CurrencyRegistry.first(), amount)
+        setMoney(player, EmpyriumMod.currencies.first(), amount)
 
         return 1;
     }

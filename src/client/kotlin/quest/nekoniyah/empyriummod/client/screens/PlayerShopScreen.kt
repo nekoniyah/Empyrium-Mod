@@ -8,6 +8,7 @@ import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import quest.nekoniyah.empyriummod.EmpyriumMod
 import quest.nekoniyah.empyriummod.client.EmpyriumModClient
 import quest.nekoniyah.empyriummod.client.util.PlayerShopActions
 import quest.nekoniyah.empyriummod.client.util.ShopItemCodec
@@ -16,7 +17,6 @@ import quest.nekoniyah.empyriummod.client.util.ui.Helpers.column
 import quest.nekoniyah.empyriummod.client.util.ui.Helpers.label
 import quest.nekoniyah.empyriummod.client.util.ui.Helpers.numberBox
 import quest.nekoniyah.empyriummod.client.util.ui.Helpers.row
-import quest.nekoniyah.empyriummod.economy.currency.CurrencyRegistry
 import quest.nekoniyah.empyriummod.economy.shop.PlayerShopItem
 import net.minecraft.network.chat.Component as Text
 
@@ -33,7 +33,7 @@ class PlayerShopScreen : EmpyriumScreen("Player Shop") {
 
     private data class Confirmation(val kind: Kind, val listing: PlayerShopItem)
 
-    private val currencies = CurrencyRegistry.map { it.identifier }
+    private val currencies = EmpyriumMod.currencies.map { it.identifier }
 
     // State lives here so it survives rebuilding the UI
     private var tab = Tab.BROWSE
@@ -283,7 +283,7 @@ class PlayerShopScreen : EmpyriumScreen("Player Shop") {
         val loaded = ShopItemCodec.decode(listing.item) != null
 
         // Client-side check for the button only. The server must check the balance too.
-        val currency = CurrencyRegistry.find { it.identifier == listing.currency }
+        val currency = EmpyriumMod.currencies.find { it.identifier == listing.currency }
         val balance = currency?.let { Minecraft.getInstance().player?.getAttached(it.ATTACHMENT) } ?: 0
         val enough = currency != null && balance >= listing.price
 
@@ -363,7 +363,7 @@ class PlayerShopScreen : EmpyriumScreen("Player Shop") {
         footer.child(inputs)
 
         val controls = row()
-        controls.child(button(CurrencyRegistry[currencyIndex].name, enabled = !busy) {
+        controls.child(button(EmpyriumMod.currencies[currencyIndex].name, enabled = !busy) {
             currencyIndex = (currencyIndex + 1) % currencies.size
             refreshFooter()
         })
@@ -474,7 +474,7 @@ class PlayerShopScreen : EmpyriumScreen("Player Shop") {
         listing.sellerUuid == Minecraft.getInstance().player?.uuid?.toString()
 
     private fun currencyName(identifier: String): String =
-        CurrencyRegistry.find { it.identifier == identifier }?.name ?: identifier
+        EmpyriumMod.currencies.find { it.identifier == identifier }?.name ?: identifier
 
     private fun gray(text: String): Text = Text.literal(text).withStyle(ChatFormatting.GRAY)
 

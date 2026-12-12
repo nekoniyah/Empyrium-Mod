@@ -11,11 +11,11 @@ import net.minecraft.commands.Commands
 import net.minecraft.network.chat.Component
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import quest.nekoniyah.empyriummod.EmpyriumMod
 import quest.nekoniyah.empyriummod.commands.SubcommandHolder
 import quest.nekoniyah.empyriummod.database.economy.AdminShopCategoryTable
 import quest.nekoniyah.empyriummod.database.economy.AdminShopTable
 import quest.nekoniyah.empyriummod.economy.AdminShopServer
-import quest.nekoniyah.empyriummod.economy.currency.CurrencyRegistry
 
 class EditAdminShopCommand : SubcommandHolder("adminshop", true) {
     override fun execute(ctx: CommandContext<CommandSourceStack>): Int {
@@ -79,7 +79,7 @@ class EditAdminShopCommand : SubcommandHolder("adminshop", true) {
         val ok = AdminShopTable.addItem(
             itemString,
             itemInHand.count,
-            CurrencyRegistry.first().identifier,
+            EmpyriumMod.currencies.first().identifier,
             categoryInfo.id,
             if (sellPrice == 0) null else sellPrice,
             if (buyPrice == 0) null else buyPrice

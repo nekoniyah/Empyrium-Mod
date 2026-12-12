@@ -7,9 +7,9 @@ import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
 import net.minecraft.commands.arguments.EntityArgument
 import net.minecraft.network.chat.Component
+import quest.nekoniyah.empyriummod.EmpyriumMod
 import quest.nekoniyah.empyriummod.commands.EmpyriumCommand
 import quest.nekoniyah.empyriummod.database.economy.CurrencyBalanceTable
-import quest.nekoniyah.empyriummod.economy.currency.CurrencyRegistry
 
 class PayCommand : EmpyriumCommand(identifier = "pay") {
     override fun command(): LiteralArgumentBuilder<CommandSourceStack> = Commands.literal(identifier).then(
@@ -26,7 +26,7 @@ class PayCommand : EmpyriumCommand(identifier = "pay") {
         val otherBalance = CurrencyBalanceTable.getBalance(otherPlayer.stringUUID)
         val thisBalance = CurrencyBalanceTable.getBalance(thisPlayer.stringUUID)
 
-        val currency = CurrencyRegistry.first()
+        val currency = EmpyriumMod.currencies.first()
 
         if (thisBalance <= 0) {
             thisPlayer.sendSystemMessage(Component.literal("You can't pay another player with 0 ${currency.name}."))
@@ -54,7 +54,7 @@ class PayCommand : EmpyriumCommand(identifier = "pay") {
         thisPlayer.sendSystemMessage(Component.literal("You paid $amount ${currency.name} to $otherPlayer. You have now $newThisBalance ${currency.name}."))
         otherPlayer.sendSystemMessage(Component.literal("You received $amount ${currency.name} from $thisPlayer. You have now $newOtherBalance ${currency.name}."))
 
-        
+
         return 1
     }
 

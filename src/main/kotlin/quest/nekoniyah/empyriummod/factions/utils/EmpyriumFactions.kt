@@ -47,9 +47,13 @@ class EmpyriumFactions : SubcommandHolder {
 
             for (ability in faction.abilities) {
                 if (ability.isAttribute != null && ability.isAttribute) {
-                    ability.checkAndExecute(
-                        player
-                    )
+                    try {
+                        ability.checkAndExecute(
+                            player
+                        )
+                    } catch (_: IllegalArgumentException) {
+                        EmpyriumMod.LOGGER.error("Couldn't apply attribute ability. Is it already applied?")
+                    }
                 }
             }
 
